@@ -1,385 +1,309 @@
 ---
-import { 
-  MapPin, 
-  Phone, 
-  PhoneCall, 
-  Mail, 
-  Send, 
-  Clock, 
-  CheckCircle2, 
+import {
+  Send,
+  Calendar,
+  Sparkles,
+  CheckCircle,
+  CheckCircle2,
   AlertCircle,
-  ExternalLink,
-  Building2,
-  Calendar
+  ChevronDown
 } from 'lucide-astro';
 
 const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
+
+const consultationBenefits = [
+  "Booth Design Consulation",
+  "Booth Quote Breakdown",
+  "Timeline Planning",
+  "Rentals & Other Requirements",
+  "Booth Life-Cycle Planning",
+  "Tips to Maximize Trade Show Visibility"
+];
+
+const countries = [
+  "Canada",
+  "United States",
+  "United Kingdom",
+  "Australia",
+  "Germany",
+  "France",
+  "Mexico",
+  "India",
+  "China",
+  "Japan",
+  "United Arab Emirates",
+  "Brazil",
+  "Italy",
+  "Spain",
+  "Netherlands",
+  "Switzerland",
+  "Singapore",
+  "South Korea",
+  "Other"
+];
 ---
 
-<section id="contact-details" class="relative py-12 md:py-20 bg-slate-50 font-sans overflow-hidden">
+<!-- PART 1: SEND INQUIRY | BOOK CONSULTATION (Side by Side at Top) -->
+<section id="contact-details" class="relative py-8 md:py-12 bg-slate-50 font-sans overflow-hidden">
   <!-- Subtle ambient decorative elements -->
   <div class="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-200/20 rounded-full blur-3xl pointer-events-none"></div>
 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-    <!-- Top Contact Cards (Address, Local Phone, Toll Free, Email) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16">
-      
-      <!-- Card 1: Address -->
-      <div 
-        data-reveal 
-        data-delay="1"
-        class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all duration-300 group flex flex-col justify-between"
-      >
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-            <MapPin class="w-6 h-6" />
-          </div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block mb-1">
-            Office & Facility
-          </span>
-          <h3 class="text-base font-black text-slate-800 mb-2">Our Address</h3>
-          <p class="text-sm text-slate-600 font-medium leading-relaxed">
-            150 Milner Ave, Unit #19<br />
-            Toronto, ON M1S 3R3
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100">
-          <a 
-            href="https://maps.google.com/?q=150+Milner+Ave,+Unit+%2319,+Toronto,+ON+M1S+3R3" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-sky-700 transition-colors"
-          >
-            Open in Google Maps
-            <ExternalLink class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 2: Phone Number -->
-      <div 
-        data-reveal 
-        data-delay="2"
-        class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all duration-300 group flex flex-col justify-between"
-      >
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-            <Phone class="w-6 h-6" />
-          </div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block mb-1">
-            Local Line (Toronto)
-          </span>
-          <h3 class="text-base font-black text-slate-800 mb-2">Phone Number</h3>
-          <p class="text-lg font-black text-slate-900 leading-snug">
-            416-412-0500
-          </p>
-          <p class="text-xs text-slate-500 mt-1">Mon - Fri: 9:00 AM - 5:30 PM EST</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100">
-          <a 
-            href="tel:4164120500" 
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-sky-700 transition-colors"
-          >
-            Call Now
-            <Phone class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 3: Toll Free Number -->
-      <div 
-        data-reveal 
-        data-delay="3"
-        class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all duration-300 group flex flex-col justify-between"
-      >
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-            <PhoneCall class="w-6 h-6" />
-          </div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block mb-1">
-            Toll Free (North America)
-          </span>
-          <h3 class="text-base font-black text-slate-800 mb-2">Toll Free Number</h3>
-          <p class="text-lg font-black text-slate-900 leading-snug">
-            1-855-412-0500
-          </p>
-          <p class="text-xs text-slate-500 mt-1">Available across Canada & USA</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100">
-          <a 
-            href="tel:18554120500" 
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-sky-700 transition-colors"
-          >
-            Call Toll Free
-            <PhoneCall class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 4: Email -->
-      <div 
-        data-reveal 
-        data-delay="4"
-        class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all duration-300 group flex flex-col justify-between"
-      >
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-            <Mail class="w-6 h-6" />
-          </div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block mb-1">
-            Direct Email
-          </span>
-          <h3 class="text-base font-black text-slate-800 mb-2">Email Address</h3>
-          <p class="text-sm sm:text-base font-bold text-slate-900 break-all leading-snug">
-            sales@radiantexhibits.com
-          </p>
-          <p class="text-xs text-slate-500 mt-1">Prompt responses within 24 hours</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-100">
-          <a 
-            href="mailto:sales@radiantexhibits.com" 
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-sky-700 transition-colors"
-          >
-            Send Email
-            <Mail class="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Main Two-Column Section: Map Location & Form Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-      
-      <!-- Left Column: Map Location Embed & Office Profile (5 Cols) -->
-      <div data-reveal data-delay="2" class="lg:col-span-5 flex flex-col justify-between space-y-6">
-        
-        <div class="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 flex-1 flex flex-col justify-between">
+      <!-- LEFT COLUMN (6 Cols): SEND INQUIRY FORM -->
+      <div data-reveal data-delay="1" class="lg:col-span-6 flex">
+        <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/90 w-full flex flex-col justify-between">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">
-              <Building2 class="w-3.5 h-3.5" />
-              Our Location
-            </div>
-            
-            <h2 class="text-2xl md:text-3xl font-[1000] text-slate-900 tracking-tight mb-3">
-              Visit Our Toronto Location
-            </h2>
-            
-            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
-              Centrally located in Toronto, Ontario. Visit us to inspect sample booth finishes, modular frames, and discuss your upcoming exhibit vision in person.
-            </p>
+            <!-- Form Header -->
+            <div class="mb-5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-2.5">
+                <Send class="w-3 h-3" />
+                Send Inquiry
+              </div>
 
-            <div class="space-y-3 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <div class="flex items-start gap-3">
-                <MapPin class="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <h2 class="text-xl sm:text-2xl font-[900] text-slate-900 tracking-tight mb-1.5">
+                Send Us an Inquiry
+              </h2>
+
+              <p class="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
+                Have an upcoming trade show or exhibition? Share your project details and our team will send a tailored quote within 24 business hours.
+              </p>
+            </div>
+
+            <!-- Web3Forms Form -->
+            <form
+              id="inquiry-form"
+              action="https://api.web3forms.com/submit"
+              method="POST"
+              class="space-y-3.5"
+            >
+              <!-- Web3Forms Configuration Hidden Parameters -->
+              <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+              <input type="hidden" name="subject" value="[New Inquiry] Send Us an Inquiry - Radiant Exhibits Contact Page" />
+              <input type="hidden" name="from_name" value="Radiant Exhibits Contact Form" />
+              <input type="hidden" name="form_name" value="Contact Us Inquiry Form" />
+              <input type="hidden" name="page_url" id="contact_page_url" value="" />
+
+              <!-- Honeypot Botcheck -->
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+              <!-- Row 1: Name & Company -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <strong class="text-slate-900 text-sm block">150 Milner Ave, Unit #19</strong>
-                  <span class="text-slate-500 text-xs">Toronto, ON M1S 3R3, Canada</span>
+                  <label for="name" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Full Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="e.g. John Smith"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="company" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Company Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    required
+                    placeholder="e.g. Acme Corporation"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                  />
                 </div>
               </div>
-              <div class="flex items-center gap-3">
-                <Clock class="w-5 h-5 text-primary shrink-0" />
-                <span class="text-slate-600 text-xs font-medium">Monday – Friday: 9:00 AM – 5:30 PM EST</span>
+
+              <!-- Row 2: Email & Phone -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="email" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Email ID <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="name@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Phone Number <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    placeholder="e.g. 416-000-0000"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                  />
+                </div>
               </div>
-            </div>
+
+              <!-- Row 3: Country Option -->
+              <div>
+                <label for="country" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  Country <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                  <select
+                    id="country"
+                    name="country"
+                    required
+                    class="w-full appearance-none px-3.5 py-2.5 pr-9 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none cursor-pointer"
+                  >
+                    <option value="" disabled selected>Select your country</option>
+                    {countries.map((countryName) => (
+                      <option value={countryName}>{countryName}</option>
+                    ))}
+                  </select>
+                  <ChevronDown class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <!-- Row 4: Additional Project Details / Message -->
+              <div>
+                <label for="message" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  Project Notes / Details <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell us about your upcoming trade show, booth size (e.g. 10x10, 10x20, 20x20), target venue, or event dates..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-[13px] font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button & Feedback Status -->
+              <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-sky-600 active:scale-[0.98] text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-[13px] uppercase tracking-wider shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span id="btn-text">Send Us an Inquiry</span>
+                  <Send id="btn-icon" class="w-3.5 h-3.5" />
+                  <svg id="btn-spinner" class="w-3.5 h-3.5 animate-spin hidden" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                </button>
+
+                <span class="text-[11px] text-slate-500">
+                  🔒 Privacy protected. Never shared.
+                </span>
+              </div>
+
+              <!-- Form Feedback Notifications -->
+              <div id="form-success" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-[13px] font-medium flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <strong class="font-bold text-emerald-900 block">Thank you! Your inquiry has been sent.</strong>
+                  Our team will review your request and respond within 24 business hours. You can also book a consultation right alongside this form!
+                </div>
+              </div>
+
+              <div id="form-error" class="hidden mt-3 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-[13px] font-medium flex items-start gap-2.5">
+                <AlertCircle class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div id="form-error-msg">
+                  <strong class="font-bold text-rose-900 block">Submission error.</strong>
+                  Something went wrong while submitting the form. Please check your details or call us directly at 416-412-0500.
+                </div>
+              </div>
+            </form>
           </div>
 
-          <!-- Google Maps Embed -->
-          <div class="relative w-full h-[280px] sm:h-[320px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner group">
-            <iframe
-              title="Radiant Exhibits Location Map"
-              src="https://maps.google.com/maps?q=150%20Milner%20Ave%20Unit%2019%20Toronto%20ON%20M1S%203R3&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              class="w-full h-full border-0"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-            
-            <!-- Quick Directions Floating Pill -->
-            <a
-              href="https://maps.google.com/?q=150+Milner+Ave,+Unit+%2319,+Toronto,+ON+M1S+3R3"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="absolute bottom-3 right-3 bg-white/95 backdrop-blur shadow-md hover:bg-primary hover:text-white text-slate-800 text-xs font-bold py-2 px-3 rounded-lg border border-slate-200 transition-all flex items-center gap-1.5"
-            >
-              Get Directions
-              <ExternalLink class="w-3 h-3" />
-            </a>
+          <!-- Compact Bottom Reassurance Bar (Balances side-by-side card height) -->
+          <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/60">
+              <span class="block text-xs font-black text-slate-900">24 Hours</span>
+              <span class="block text-[10.5px] text-slate-500 font-medium">Quote Turnaround</span>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/60">
+              <span class="block text-xs font-black text-slate-900">Free 3D</span>
+              <span class="block text-[10.5px] text-slate-500 font-medium">Concept Design</span>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/60">
+              <span class="block text-xs font-black text-slate-900">NA Wide</span>
+              <span class="block text-[10.5px] text-slate-500 font-medium">Turnkey Delivery</span>
+            </div>
           </div>
         </div>
-
       </div>
 
-      <!-- Right Column: FORM SECTION (7 Cols) -->
-      <div data-reveal data-delay="3" class="lg:col-span-7">
-        <div class="bg-white rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 shadow-md border border-slate-200/90 h-full flex flex-col justify-between">
-          
-          <!-- Form Header -->
-          <div class="mb-6 md:mb-8">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">
-              <Send class="w-3.5 h-3.5" />
-              Quick Inquiries
+      <!-- RIGHT COLUMN (6 Cols): BOOK CONSULTATION -->
+      <div id="book-consultation" data-reveal data-delay="2" class="lg:col-span-6 flex scroll-mt-28">
+        <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/90 w-full flex flex-col justify-between">
+          <!-- Consultation Header -->
+          <div class="mb-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <Calendar class="w-3 h-3" />
+              Book Consultation
             </div>
-            
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-[1000] text-slate-900 tracking-tight mb-2">
-              Send Us an Inquiry
+
+            <h2 class="text-xl sm:text-2xl font-[900] text-slate-900 tracking-tight mb-1.5">
+              Book a Free Consultation
             </h2>
-            
-            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-              Have an upcoming trade show or exhibition? Send your project details and our team will provide a tailored quote and expert guidance.
+
+            <p class="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
+              Schedule a 30-minute session with our senior exhibit consultants to review 3D concepts, budgets, and show timelines.
             </p>
           </div>
 
-          <!-- Web3Forms Form -->
-          <form 
-            id="inquiry-form" 
-            action="https://api.web3forms.com/submit" 
-            method="POST" 
-            class="space-y-4 sm:space-y-5"
+          <!-- Compact Consultation Benefits -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-4">
+            <div class="flex items-center gap-1.5 mb-2.5">
+              <Sparkles class="w-3.5 h-3.5 text-primary" />
+              <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-800">
+                What is included in the consultation?
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {consultationBenefits.map((benefit) => (
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <CheckCircle class="w-3.5 h-3.5 text-primary shrink-0" />
+                  <span>{benefit}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Embedded Calendly Inline Widget -->
+          <div
+            id="booking-calendar"
+            class="bg-white rounded-xl overflow-hidden border border-slate-200 w-full flex-1"
           >
-            <!-- Web3Forms Configuration Hidden Parameters -->
-            <input type="hidden" name="access_key" value={web3FormsAccessKey} />
-            <input type="hidden" name="subject" value="[New Inquiry] Send Us an Inquiry - Radiant Exhibits Contact Page" />
-            <input type="hidden" name="from_name" value="Radiant Exhibits Contact Form" />
-            <input type="hidden" name="form_name" value="Contact Us Inquiry Form" />
-            <input type="hidden" name="page_url" id="contact_page_url" value="" />
-            
-            <!-- Honeypot Botcheck -->
-            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
-
-            <!-- Grid for 2-column inputs on tablet+ -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
-              <!-- Name Field -->
-              <div>
-                <label for="name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Full Name <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  placeholder="e.g. John Smith"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                />
-              </div>
-
-              <!-- Company Name Field -->
-              <div>
-                <label for="company" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Company Name <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  required
-                  placeholder="e.g. Acme Corporation"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                />
-              </div>
-
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
-              <!-- Email ID Field -->
-              <div>
-                <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Email ID <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  placeholder="name@company.com"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                />
-              </div>
-
-              <!-- Phone Field -->
-              <div>
-                <label for="phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Phone Number <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                  placeholder="e.g. 416-000-0000"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                />
-              </div>
-
-            </div>
-
-
-
-            <!-- Additional Project Details / Message -->
-            <div>
-              <label for="message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Project Notes / Details <span class="text-slate-400 font-normal normal-case">(Optional)</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="3"
-                placeholder="Tell us about your upcoming trade show, booth size (e.g. 10x10, 10x20, 20x20), target venue, or event dates..."
-                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-y"
-              ></textarea>
-            </div>
-
-            <!-- Submit Button & Feedback Status -->
-            <div class="pt-2">
-              <button
-                type="submit"
-                id="submit-btn"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-sky-600 active:scale-[0.98] text-white px-8 py-3.5 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg shadow-primary/25 hover:shadow-primary/35 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                <span id="btn-text">Send Us an Inquiry</span>
-                <Send id="btn-icon" class="w-4 h-4" />
-                <svg id="btn-spinner" class="w-4 h-4 animate-spin hidden" viewBox="0 0 24 24" fill="none">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                </svg>
-              </button>
-
-              <span class="block sm:inline-block sm:ml-4 text-xs text-slate-500 mt-2 sm:mt-0">
-                🔒 Your privacy is protected. We will never share your information.
-              </span>
-            </div>
-
-            <!-- Form Feedback Notifications -->
-            <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-start gap-3">
-              <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <strong class="font-bold text-emerald-900 block">Thank you! Your inquiry has been sent.</strong>
-                Our team at Radiant Exhibits will review your request and get back to you within 24 business hours. You can also scroll below to schedule a live consultation!
-              </div>
-            </div>
-
-            <div id="form-error" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-start gap-3">
-              <AlertCircle class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-              <div id="form-error-msg">
-                <strong class="font-bold text-rose-900 block">Submission error.</strong>
-                Something went wrong while submitting the form. Please check your details or call us directly at 416-412-0500.
-              </div>
-            </div>
-
-          </form>
-
+            <!-- Calendly inline widget begin -->
+            <div class="calendly-inline-widget" data-url="https://calendly.com/radiantexhibits/30min" style="min-width:260px;width:100%;height:630px;"></div>
+            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+            <!-- Calendly inline widget end -->
+          </div>
         </div>
       </div>
 
     </div>
-
   </div>
 </section>
+
+<style>
+  #book-consultation,
+  #booking-calendar {
+    scroll-margin-top: 110px;
+  }
+</style>
 
 <script>
   // Set current URL in hidden field for Web3Forms parameter tracking
@@ -402,16 +326,13 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Ensure page URL is populated
       if (urlField) {
         urlField.value = window.location.href;
       }
 
-      // Hide prior alerts
       if (successBox) successBox.classList.add("hidden");
       if (errorBox) errorBox.classList.add("hidden");
 
-      // Set loading state
       submitBtn.disabled = true;
       if (btnText) btnText.textContent = "Sending Inquiry...";
       if (btnIcon) btnIcon.classList.add("hidden");

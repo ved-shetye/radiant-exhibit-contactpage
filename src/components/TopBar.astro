@@ -20,15 +20,17 @@
       </a>
     </div>
 
-    <div class="tb-right-group">
+    <div class="tb-center-area">
       <a
         href="https://radiantexhibits.com/contact-us/#book-consultation"
         id="topbar-book-consult"
         class="tb-consult-btn"
       >
-        Book Consultation
+        Book Free Consultation
       </a>
+    </div>
 
+    <div class="tb-right-group">
       <div class="tb-socials">
         <a href="http://www.facebook.com/radiantexhibits" target="_blank" aria-label="Facebook">
           <svg viewBox="0 0 24 24" class="tb-svg-social"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.19 2.23.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg>
@@ -63,14 +65,16 @@
   .site-top-bar {
     width: 100%;
     background-color: var(--color-primary);
-    padding: 10px 0;
+    padding: 9px 0;
     font-family: var(--font-sans);
   }
 
   .top-bar-inner {
-    max-width: 1200px;
+    position: relative;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 24px;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -79,23 +83,34 @@
   .tb-contact-area {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 12px;
+  }
+
+  .tb-center-area {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
   }
 
   .tb-phone-link {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     text-decoration: none !important;
     color: #ffffff !important;
   }
 
   .tb-icon-box {
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 8px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,21 +124,22 @@
   }
 
   .tb-svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
     fill: #ffffff;
     display: block;
   }
 
   .tb-main-num {
     font-weight: 700;
-    font-size: 18px;
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .tb-divider {
     width: 1px;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.2);
+    height: 18px;
+    background: rgba(255, 255, 255, 0.22);
   }
 
   .tb-toll-link {
@@ -132,33 +148,33 @@
     text-decoration: none !important;
     color: #ffffff !important;
     line-height: 1.1;
+    white-space: nowrap;
   }
 
   .tb-label {
-    font-size: 11px;
-    letter-spacing: 1px;
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
     opacity: 0.85;
   }
 
   .tb-val {
     font-weight: 700;
-    font-size: 17px;
+    font-size: 13.5px;
   }
 
   .tb-right-group {
     display: flex;
     align-items: center;
-    gap: 14px;
   }
 
   .tb-socials {
     display: flex;
-    gap: 12px;
+    gap: 10px;
   }
 
   .tb-socials a {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ffffff !important;
@@ -176,8 +192,8 @@
   }
 
   .tb-svg-social {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: currentColor;
     display: block;
   }
@@ -188,89 +204,106 @@
     justify-content: center;
     background: #ffffff;
     color: var(--color-primary) !important;
-    font-size: 15px;
-    font-weight: 800;
-    padding: 7px 15px;
-    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    padding: 7px 20px;
+    border-radius: 9px;
     text-decoration: none !important;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     transition: all 0.2s ease;
   }
 
   .tb-consult-btn:hover {
     background: #f0f9ff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
   }
 
-  /* --- MOBILE RESPONSIVENESS (ONE LINE FIX) --- */
+  .tb-consult-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Tablet adjustments: keep 1 line with dead-center large button */
+  @media (max-width: 1024px) {
+    .tb-divider,
+    .tb-toll-link {
+      display: none;
+    }
+
+    .tb-consult-btn {
+      font-size: 15.5px;
+      padding: 6px 18px;
+    }
+  }
+
+  /* Mobile layout: Row 1 compact contact + socials, Row 2 large centered button */
   @media (max-width: 768px) {
     .site-top-bar {
-      padding: 6px 0; /* Slimmer bar */
+      padding: 7px 0;
     }
 
     .top-bar-inner {
       padding: 0 12px;
-      flex-direction: row; /* Force single line */
-      justify-content: space-between;
-      gap: 8px;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 7px;
+      column-gap: 8px;
     }
 
     .tb-contact-area {
-      gap: 10px; /* Tighter gap between numbers */
-    }
-
-    /* Hide the divider and secondary "Toll Free" label to save space */
-    .tb-divider, .tb-label { 
-      display: none; 
-    }
-
-    /* Scale down the main phone box and text */
-    .tb-icon-box {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
-    }
-    
-    .tb-svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .tb-main-num, .tb-val {
-      font-size: 13.5px; /* Clear readable font on small screens */
-    }
-
-    .tb-right-group {
       gap: 8px;
     }
 
-    /* Scale down social circles */
+    .tb-center-area {
+      position: static;
+      left: auto;
+      top: auto;
+      transform: none;
+      grid-column: 1 / -1;
+      width: 100%;
+      order: 3;
+    }
+
+    .tb-right-group {
+      order: 2;
+    }
+
+    .tb-icon-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+    }
+
+    .tb-svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .tb-main-num {
+      font-size: 13px;
+    }
+
     .tb-socials {
       gap: 6px;
     }
 
     .tb-socials a {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
     }
 
     .tb-svg-social {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
     }
 
     .tb-consult-btn {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 6px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .tb-toll-link {
-      display: none;
+      font-size: 14px;
+      padding: 6px 18px;
+      border-radius: 8px;
     }
   }
 
@@ -288,8 +321,8 @@
       height: 12px;
     }
     .tb-consult-btn {
-      font-size: 11px;
-      padding: 4px 8px;
+      font-size: 13px;
+      padding: 5px 16px;
     }
   }
 </style>

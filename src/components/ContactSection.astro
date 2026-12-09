@@ -6,7 +6,7 @@ import {
   AlertCircle
 } from 'lucide-astro';
 
-const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
+const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "2fb2a0b4-953c-44f8-8915-00d02f0b1236";
 ---
 
 <!-- PART 1: SEND INQUIRY | BOOK CONSULTATION (Side by Side at Top) -->
@@ -265,6 +265,9 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_
         const formData = new FormData(form);
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
+          headers: {
+            Accept: "application/json",
+          },
           body: formData,
         });
 

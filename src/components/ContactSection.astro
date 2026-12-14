@@ -60,6 +60,11 @@ const web3FormsAccessKey =
             />
             <input
               type="hidden"
+              name="redirect"
+              value="https://radiantexhibits.com/thank-you/"
+            />
+            <input
+              type="hidden"
               name="page_url"
               id="contact_page_url"
               value=""
@@ -349,6 +354,8 @@ const web3FormsAccessKey =
       if (btnIcon) btnIcon.classList.add("hidden");
       if (btnSpinner) btnSpinner.classList.remove("hidden");
 
+      let isRedirecting = false;
+
       try {
         const formData = new FormData(form);
         const companyName =
@@ -366,11 +373,10 @@ const web3FormsAccessKey =
         const data = await response.json();
 
         if (response.status === 200 && data.success) {
+          isRedirecting = true;
           form.reset();
-          if (successBox) {
-            successBox.classList.remove("hidden");
-            successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
+          if (btnText) btnText.textContent = "Redirecting...";
+          window.location.href = "https://radiantexhibits.com/thank-you/";
         } else {
           if (errorBox) {
             errorBox.classList.remove("hidden");
@@ -387,10 +393,12 @@ const web3FormsAccessKey =
           }
         }
       } finally {
-        submitBtn.disabled = false;
-        if (btnText) btnText.textContent = "Send Us an Inquiry";
-        if (btnIcon) btnIcon.classList.remove("hidden");
-        if (btnSpinner) btnSpinner.classList.add("hidden");
+        if (!isRedirecting) {
+          submitBtn.disabled = false;
+          if (btnText) btnText.textContent = "Send Us an Inquiry";
+          if (btnIcon) btnIcon.classList.remove("hidden");
+          if (btnSpinner) btnSpinner.classList.add("hidden");
+        }
       }
     });
   }
